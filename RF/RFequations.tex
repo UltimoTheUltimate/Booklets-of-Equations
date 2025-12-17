@@ -1,0 +1,97 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\geometry{margin=1in}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Equation Booklet}
+\lhead{Radio and Microwave Theory}
+\cfoot{\thepage}
+
+\title{Equation Booklet}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{2 Port Network Parameters}
+\subsection{Impedance parameters (Z-parameters)}
+\begin{equation}
+    \begin{bmatrix}V_1 \\ V_2\end{bmatrix} =
+    \begin{bmatrix}Z_{11} & Z_{12} \\ Z_{21} & Z_{22}\end{bmatrix}
+    \begin{bmatrix}I_1 \\ I_2\end{bmatrix}
+\end{equation}
+\begin{itemize}[leftmargin=*, label={--}]
+    \item $V_1$, $V_2$: Voltages at ports 1 and 2
+    \item $I_1$, $I_2$: Currents at ports 1 and 2
+    \item $Z_{11}$, $Z_{12}$, $Z_{21}$, $Z_{22}$: Impedance parameters
+\end{itemize}
+where:
+\begin{align*}
+    Z_{11} &= \left.\frac{V_1}{I_1}\right|_{I_2=0} \quad \text{(Input impedance at port 1 with port 2 open-circuited)} \\
+    Z_{12} &= \left.\frac{V_1}{I_2}\right|_{I_1=0} \quad \text{(Transfer impedance from port 2 to port 1 with port 1 open-circuited)} \\
+    Z_{21} &= \left.\frac{V_2}{I_1}\right|_{I_2=0} \quad \text{(Transfer impedance from port 1 to port 2 with port 2 open-circuited)} \\
+    Z_{22} &= \left.\frac{V_2}{I_2}\right|_{I_1=0} \quad \text{(Output impedance at port 2 with port 1 open-circuited)}
+\end{align*}
+
+
+\subsection{Admittance parameters (Y-parameters)}
+\begin{equation}
+    \begin{bmatrix}I_1 \\ I_2\end{bmatrix} =
+    \begin{bmatrix}Y_{11} & Y_{12} \\ Y_{21} & Y_{22}\end{bmatrix}
+    \begin{bmatrix}V_1 \\ V_2\end{bmatrix}
+\end{equation}
+\begin{itemize}[leftmargin=*, label={--}]
+    \item $Y_{11}$, $Y_{12}$, $Y_{21}$, $Y_{22}$: Admittance parameters
+\end{itemize}
+where:
+\begin{align*}
+    Y_{11} &= \left.\frac{I_1}{V_1}\right|_{V_2=0} \quad \text{(Input admittance at port 1 with port 2 short-circuited)} \\
+    Y_{12} &= \left.\frac{I_1}{V_2}\right|_{V_1=0} \quad \text{(Transfer admittance from port 2 to port 1 with port 1 short-circuited)} \\
+    Y_{21} &= \left.\frac{I_2}{V_1}\right|_{V_2=0} \quad \text{(Transfer admittance from port 1 to port 2 with port 2 short-circuited)} \\
+    Y_{22} &= \left.\frac{I_2}{V_2}\right|_{V_1=0} \quad \text{(Output admittance at port 2 with port 1 short-circuited)}
+\end{align*}
+
+\subsection{Hybrid parameters (H-parameters)}
+\begin{equation}
+    \begin{bmatrix}V_1 \\ I_2\end{bmatrix} =
+    \begin{bmatrix}H_{11} & H_{12} \\ H_{21} & H_{22}\end{bmatrix}
+    \begin{bmatrix}I_1 \\ V_2\end{bmatrix}
+\end{equation}
+\begin{itemize}[leftmargin=*, label={--}]
+    \item $H_{11}$, $H_{12}$, $H_{21}$, $H_{22}$: Hybrid parameters
+\end{itemize}
+where:
+\begin{align*}
+    H_{11} &= \left.\frac{V_1}{I_1}\right|_{V_2=0} \quad \text{(Input impedance at port 1 with port 2 short-circuited)} \\
+    H_{12} &= \left.\frac{V_1}{V_2}\right|_{I_1=0} \quad \text{(Reverse voltage gain with port 1 open-circuited)} \\
+    H_{21} &= \left.\frac{I_2}{I_1}\right|_{V_2=0} \quad \text{(Forward current gain with port 2 short-circuited)} \\
+    H_{22} &= \left.\frac{I_2}{V_2}\right|_{I_1=0} \quad \text{(Output admittance at port 2 with port 1 open-circuited)}
+\end{align*}
+
+\subsection{Transmission parameters (ABCD-parameters)}
+\begin{equation}
+    \begin{bmatrix}V_1 \\ I_1\end{bmatrix} =
+    \begin{bmatrix}A & B \\ C & D\end{bmatrix}
+    \begin{bmatrix}V_2 \\ I_2\end{bmatrix}
+\end{equation}
+\begin{itemize}[leftmargin=*, label={--}]
+    \item $A$, $B$, $C$, $D$: Transmission parameters
+\end{itemize}
+where:
+\begin{align*}
+    A &= \left.\frac{V_1}{V_2}\right|_{I_2=0} \quad \text{(Voltage ratio with port 2 open-circuited)} \\
+    B &= \left.\frac{V_1}{I_2}\right|_{V_2=0} \quad \text{(Transfer impedance from port 2 to port 1 with port 2 short-circuited)} \\
+    C &= \left.\frac{I_1}{V_2}\right|_{I_2=0} \quad \text{(Transfer admittance from port 2 to port 1 with port 2 open-circuited)} \\
+    D &= \left.\frac{I_1}{I_2}\right|_{V_2=0} \quad \text{(Current ratio with port 2 short-circuited)} 
+\end{align*}
+
+\end{document}
